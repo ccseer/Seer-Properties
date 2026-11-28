@@ -173,14 +173,11 @@ Image scopes (three peer image fields):
 
 ## Release prerequisites
 
-- Every manifest keeps `appMinVersion: "4.5.10"` for now. Releasing any
-  package whose subgroup value is an **array of one-key fields**
-  (`git-info-property`, `digital-signature-property`,
-  `image-histogram-property`, `pdb-property`) requires a host release that
-  carries the subgroup-array support: an older host collapses such a group
-  into a single
-  empty text row. `appMinVersion` in those manifests must be raised to the
-  first host release that contains the support, in the same step that
-  publishes them. For `sha256-property` 1.1.0 this applies only to the
-  opt-in grouped output (`--algorithms` with several names or `all`); the
-  default single-row output works on every host that accepts the manifest.
+- Every manifest declares `appMinVersion: "4.5.10"`, confirmed as the first
+  host release carrying array-valued subgroups and `{"type": "image"}` values
+  inside subgroups. Packages that rely on them (`git-info-property`,
+  `digital-signature-property`, `image-histogram-property`, `pdb-property`)
+  ship without raising the floor. For `sha256-property` 1.1.0 this applies
+  only to the opt-in grouped output (`--algorithms` with several names or
+  `all`); the default single-row output works on every host that accepts the
+  manifest.
