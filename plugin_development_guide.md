@@ -6,7 +6,7 @@ This guide instructs AI Agents on how to develop and package custom **Property P
 
 ## 🔗 Reference Links
 
-- **Official Documentation**: [https://1218.io/docs/seer/create-plugin.html#property-plugins](https://1218.io/docs/seer/create-plugin.html#property-plugins)
+- **Official Documentation & AI Agent Prompt**: [https://1218.io/docs/seer/create-plugin.html#properties](https://1218.io/docs/seer/create-plugin.html#properties)
 - **Property Plugins Repository**: [https://github.com/ccseer/Seer-Properties](https://github.com/ccseer/Seer-Properties)
 - **Official Plugin Downloads**: [https://1218.io/docs/seer/download.html#properties](https://1218.io/docs/seer/download.html#properties)
 
@@ -52,6 +52,11 @@ Property plugins extend Seer's file inspection capabilities. When a user opens t
 | `${seer_dir}` | Directory containing `Seer.exe`. | `C:\Program Files\Seer` |
 | `${seer_exe}` | Absolute path to `Seer.exe`. | `C:\Program Files\Seer\Seer.exe` |
 | `${7z}` | Absolute path to `7z.exe` bundled with Seer. | `C:\Program Files\Seer\plugins\7z.exe` |
+| `${seerviewer_exe}` | Absolute path to `SeerViewer.exe`, for plugins that hand a file to the standalone viewer. | `C:\Program Files\Seer\SeerViewer.exe` |
+| `${theme}` | Current Seer theme, expanded as `dark` or `light`. | `dark` |
+| `${lang}` | Current UI language as a BCP-47 tag. | `zh-CN` |
+
+`${no_cache}` is rejected for property plugins. `${screenshot}` is expanded for Control actions only and must not be used here: a property request passes the token through literally.
 
 ### File Matcher Tokens in `extensions`
 
@@ -247,17 +252,22 @@ Every Seer property plugin must contain a strictly valid `plugin.json` in its pa
   "extensions": [
     "${type_file}"
   ],
-  "command": "sha256_property.exe",
-  "arguments": [
-    "--input",
-    "${input_file}",
-    "--output",
-    "${output_file}"
-  ],
-  "timeout_ms": 120000,
-  "success_exit_codes": [
-    0
-  ]
+  "invocations": {
+    "property": {
+      "command": "sha256_property.exe",
+      "arguments": [
+        "--input",
+        "${input_file}",
+        "--output",
+        "${output_file}"
+      ],
+      "result_schema": 1,
+      "timeout_ms": 120000,
+      "success_exit_codes": [
+        0
+      ]
+    }
+  }
 }
 ```
 
@@ -304,4 +314,5 @@ When building a Property Plugin from a user requirement:
      7z a -tzip -mx=9 my-property-plugin-1.0.0.zip .\*
      ```
    - Canonical v1 property packages use a **flat** root. This is the opposite of legacy Convert plugins, whose online-catalog archives wrap everything in a top-level `<archive-name>/` folder; do not reuse that layout here, and never mix flat and nested entries — the host rejects an archive with an ambiguous package root.
+   - Optional custom syntax highlighting: a package may add `syntax/*.xml` definitions. Each file must be a KSyntaxHighlighting XML definition with `kateversion` no higher than `6.30`, a positive integer `priority`, a non-empty `name`, and whitespace-free `*.ext` patterns, at most 512 KB per file and 64 files per package. The [highlighting rules](https://1218.io/docs/seer/create-plugin.html#syntax-packages) cover activation and conflict resolution.
    - Verify by importing via **Seer Settings > Properties > +**.

@@ -7,6 +7,10 @@ Each deployed package is flat under the configured installation root:
 `<installRoot>/<package>/plugin.json`, the helper executable, and whatever
 runtime assets that helper needs.
 
+## Build a Property Plugin with an AI Agent
+
+The [Plugin Development](https://1218.io/docs/seer/create-plugin.html#properties) page on the documentation site carries the prompt to give your coding agent. It points at [`plugin_development_guide.md`](./plugin_development_guide.md), the single source of truth for the Canonical v1 property contract and the Schema 1 result format.
+
 ## Plugins
 
 | Package | ID | Matches | What it reports |
@@ -58,7 +62,7 @@ every plugin in one step (ZIP plus SHA-256 per package).
 ## Resources
 
 - [Property plugin development guide](./plugin_development_guide.md)
-- [Official plugin development documentation](https://1218.io/docs/seer/create-plugin#properties)
-- [Official property plugin downloads](https://1218.io/docs/seer/download#properties)
+- [Official plugin development documentation](https://1218.io/docs/seer/create-plugin.html#properties)
+- [Official property plugin downloads](https://1218.io/docs/seer/download.html#properties)
 - [Seer Plugins (Viewers)](https://github.com/ccseer/Seer-plugins)
 - [Seer Controls](https://github.com/ccseer/Seer-Controls)
