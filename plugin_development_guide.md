@@ -59,7 +59,6 @@ Property plugins extend Seer's file inspection capabilities. When a user opens t
 | `${input_file}` | Absolute path of the inspected file or folder. | `C:\Repo\my_project` |
 | `${output_file}` | Host-assigned base file path without extension (publish `<output-base>.json`). | `C:\Users\Name\...\md5_hash` |
 | `${output_dir}` | Host-assigned temporary directory for attachments (charts, images). Required when emitting attachments. | `C:\Users\Name\...\request_dir` |
-| `${use_backslash}` | Optional standalone directive to format path separators using Windows native backslashes (`\`). Stripped before launch. | `${use_backslash}` |
 | `${seer_dir}` | Directory containing `Seer.exe`, expanded with native separators and **no** trailing separator (`C:\Program Files\Seer`). Insert the separator yourself before a relative path. | `C:\Program Files\Seer` |
 | `${seer_exe}` | Absolute path to `Seer.exe`. | `C:\Program Files\Seer\Seer.exe` |
 | `${7z}` | Absolute path to `7z.exe` bundled with Seer. | `C:\Program Files\Seer\plugins\7z.exe` |
@@ -67,7 +66,7 @@ Property plugins extend Seer's file inspection capabilities. When a user opens t
 | `${theme}` | Current Seer theme (`dark` or `light`). | `dark` |
 | `${lang}` | Current UI language as a BCP-47 tag. | `zh-CN` |
 
-`${no_cache}` is rejected for property plugins. `${screenshot}` is Control-only and must not be used here.
+`${screenshot}` is Control-only and must not be used here.
 
 ### File Matcher Tokens in `extensions`
 
